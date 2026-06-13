@@ -172,3 +172,22 @@ If any test category feels unusually difficult, treat that as an architectural s
 Capability-001 should become the reference template for future capabilities. If the architecture is sound, future capabilities should mostly reuse the same structure with different business rules.
 
 No additional platform-level documents should be created unless this capability exposes a concrete architectural gap.
+
+## Implementation Status
+
+### Slice 001: Create Customer
+
+Implemented as the first end-to-end vertical slice using:
+
+* `Customer` aggregate
+* `CreateCustomer` command handler
+* `InMemoryCustomerRepository`
+* `InMemoryEventBus`
+* `POST /customers`
+
+Deferred intentionally:
+
+* PostgreSQL persistence
+* External provider adapters
+* Additional customer commands
+* Read/query endpoints
